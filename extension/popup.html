@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,22 +7,20 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-    <div class="container">
+    <main class="container">
         <h1>Cartwise</h1>
-        <p class="subtitle">Your smarter grocery basket.</p>
+        <p class="subtitle">Compare your grocery basket across platforms.</p>
 
         <div class="status-card">
-            <span class="status-dot"></span>
-            <span id="status">Checking current tab...</span>
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="status" role="status">Checking current tab…</span>
         </div>
 
-        <button id="scanButton">Scan my Blinkit cart</button>
+        <button id="scanButton" type="button">Checking site…</button>
+        <section id="result" aria-live="polite"></section>
 
-        <div id="result"></div>
-
-        <p class="footer">Compare smarter. Save more.</p>
-    </div>
+        <p class="footer">Prices shown are detected item prices, not checkout totals.</p>
+    </main>
 
     <script src="matcher.js"></script>
     <script src="comparison.js"></script>
