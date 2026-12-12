@@ -1,10 +1,11 @@
-
 function getPrice(value) {
     if (typeof value === "number") {
-        return value;
+        return Number.isFinite(value) && value >= 0 ? value : null;
     }
 
-    return Number(String(value).replace(/[^\d.]/g, ""));
+    const normalized = String(value ?? "").replace(/,/g, "");
+    const match = normalized.match(/\d+(?:\.\d{1,2})?/);
+    return match ? Number(match[0]) : null;
 }
 
 function compareBaskets(basket1, basket2) {
@@ -18,68 +19,77 @@ function compareBaskets(basket1, basket2) {
 
     basket1.forEach(product1 => {
         const price1 = getPrice(product1.price);
-        const quantity = Number(product1.quantity) || 1;
+        const quantity = Number(product1.quantity) > 0
+            ? Number(product1.quantity)
+            : 1;
 
-        const cost1 = price1 * quantity;
-        currentTotal += cost1;
+        if (price1 !== null) currentTotal += price1 * quantity;
 
-        const matchIndex = basket2.findIndex((product2, index) => {
-            return !matchedIndexes.has(index) &&
-                productsMatch(product1, product2);
-        });
+        const matchIndex = basket2.findIndex((product2, index) =>
+            !matchedIndexes.has(index) && productsMatch(product1, product2)
+        );
 
         if (matchIndex === -1) {
             results.push({
                 name: product1.name,
-                quantity: quantity,
+                quantity,
                 currentPrice: price1,
                 otherPrice: null,
                 status: "Unavailable on other platform",
                 savings: null
             });
-
             return;
         }
 
         matchedIndexes.add(matchIndex);
-
         const product2 = basket2[matchIndex];
         const price2 = getPrice(product2.price);
 
-        // Compare the same quantity on both platforms.
-        const cost2 = price2 * quantity;
+        if (price1 === null || price2 === null) {
+            results.push({
+                name: product1.name,
+                quantity,
+                currentPrice: price1,
+                otherPrice: price2,
+                status: "Price unavailable",
+                savings: null
+            });
+            return;
+        }
 
+        const cost1 = price1 * quantity;
+        const cost2 = price2 * quantity;
         matchedCurrentTotal += cost1;
         matchedOtherTotal += cost2;
 
-        let status = "Same price";
-
-        if (cost2 < cost1) {
-            status = "Other platform is cheaper";
-        } else if (cost1 < cost2) {
-            status = "Current platform is cheaper";
-        }
+        const status = cost2 < cost1
+            ? "Other platform is cheaper"
+            : cost1 < cost2
+                ? "Current platform is cheaper"
+                : "Same price";
 
         results.push({
             name: product1.name,
-            quantity: quantity,
+            quantity,
             currentPrice: price1,
             otherPrice: price2,
-            status: status,
+            status,
             savings: cost1 - cost2
         });
     });
 
     basket2.forEach((product, index) => {
         const price = getPrice(product.price);
-        const quantity = Number(product.quantity) || 1;
+        const quantity = Number(product.quantity) > 0
+            ? Number(product.quantity)
+            : 1;
 
-        otherTotal += price * quantity;
+        if (price !== null) otherTotal += price * quantity;
 
         if (!matchedIndexes.has(index)) {
             results.push({
                 name: product.name,
-                quantity: quantity,
+                quantity,
                 currentPrice: null,
                 otherPrice: price,
                 status: "Not found in current basket",
@@ -92,8 +102,8 @@ function compareBaskets(basket1, basket2) {
         products: results,
         currentBasketTotal: currentTotal,
         otherBasketTotal: otherTotal,
-        matchedCurrentTotal: matchedCurrentTotal,
-        matchedOtherTotal: matchedOtherTotal,
+        matchedCurrentTotal,
+        matchedOtherTotal,
         potentialSavings: matchedCurrentTotal - matchedOtherTotal
     };
 }
