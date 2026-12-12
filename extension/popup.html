@@ -1,0 +1,32 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cartwise</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <h1>Cartwise</h1>
+        <p class="subtitle">Your smarter grocery basket.</p>
+
+        <div class="status-card">
+            <span class="status-dot"></span>
+            <span id="status">Checking current tab...</span>
+        </div>
+
+        <button id="scanButton">Scan my Blinkit cart</button>
+
+        <div id="result"></div>
+
+        <p class="footer">Compare smarter. Save more.</p>
+    </div>
+
+    <script src="matcher.js"></script>
+    <script src="comparison.js"></script>
+    <script src="popup.js"></script>
+</body>
+</html>

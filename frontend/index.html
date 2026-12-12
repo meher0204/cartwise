@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BasketWise | Price Comparator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">basket<span>wise</span></div>
+    <span class="tag">QUICK COMMERCE COMPARATOR</span>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <p class="eyebrow">SHOP SMARTER, SPEND LESS</p>
+      <h1>Your basket.<br><span>Better prices.</span></h1>
+      <p class="subtitle">
+        Compare your grocery list across quick-commerce stores
+        and find the cheapest complete basket.
+      </p>
+    </section>
+
+    <section class="compare-card">
+      <label for="items">Your shopping list</label>
+      <textarea id="items" rows="5"
+        placeholder="2 x Amul Taaza Milk 500ml&#10;Tata Salt 1kg&#10;Eggs 6 pcs&#10;Onion 1kg"></textarea>
+
+      <div class="form-bottom">
+        <div class="pincode-field">
+          <label for="pincode">Delivery pincode</label>
+          <input id="pincode" type="text" maxlength="6" value="632001">
+        </div>
+
+        <button id="compareBtn">
+          Compare prices <span>→</span>
+        </button>
+      </div>
+
+      <p class="hint">One product per line works best. You can also enter quantities.</p>
+      <p id="status" role="status"></p>
+    </section>
+
+    <section id="results" class="results" hidden>
+      <div class="results-heading">
+        <div>
+          <p class="eyebrow">YOUR RESULTS</p>
+          <h2>Basket comparison</h2>
+        </div>
+        <span class="sample-badge">Sample prices</span>
+      </div>
+
+      <div id="winner"></div>
+      <div id="storeResults" class="store-grid"></div>
+    </section>
+
+    <footer>
+      Prices are currently simulated for development.
+      They are not live store prices.
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

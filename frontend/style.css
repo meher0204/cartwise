@@ -1,0 +1,273 @@
+
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --ink: #20251f;
+  --muted: #777d73;
+  --green: #315b3c;
+  --light-green: #eaf0e7;
+  --cream: #f7f7f1;
+  --border: #e3e6dc;
+}
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 7%;
+  border-bottom: 1px solid var(--border);
+}
+
+.brand {
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.brand span {
+  color: var(--green);
+}
+
+.tag,
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 2px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.container {
+  max-width: 850px;
+  margin: 0 auto;
+  padding: 65px 24px;
+}
+
+.hero {
+  text-align: center;
+  margin-bottom: 38px;
+}
+
+.hero h1 {
+  font-size: clamp(42px, 7vw, 70px);
+  line-height: 1.05;
+  letter-spacing: -3px;
+  margin: 18px 0;
+}
+
+.hero h1 span {
+  color: var(--green);
+}
+
+.subtitle {
+  color: var(--muted);
+  line-height: 1.7;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.compare-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 28px;
+  box-shadow: 0 12px 35px rgba(30, 45, 25, 0.04);
+}
+
+label {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+textarea,
+input {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px;
+  font: inherit;
+  background: #fcfcfa;
+  outline: none;
+}
+
+textarea:focus,
+input:focus {
+  border-color: var(--green);
+}
+
+textarea {
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.form-bottom {
+  display: flex;
+  align-items: end;
+  gap: 16px;
+  margin-top: 18px;
+}
+
+.pincode-field {
+  width: 150px;
+}
+
+button {
+  border: 0;
+  border-radius: 10px;
+  background: var(--green);
+  color: white;
+  padding: 15px 22px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  flex: 1;
+}
+
+button:hover {
+  background: #24472e;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+button span {
+  margin-left: 10px;
+}
+
+.hint,
+#status {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 14px;
+}
+
+.results {
+  margin-top: 55px;
+}
+
+.results-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 22px;
+}
+
+.results-heading h2 {
+  margin: 8px 0;
+  font-size: 28px;
+}
+
+.sample-badge {
+  background: #fff0d9;
+  color: #80591d;
+  border-radius: 20px;
+  padding: 8px 12px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.winner-card {
+  background: var(--light-green);
+  border-radius: 15px;
+  padding: 24px;
+  margin-bottom: 20px;
+}
+
+.winner-card h3 {
+  margin: 8px 0;
+  font-size: 24px;
+}
+
+.winner-price {
+  font-size: 32px;
+  font-weight: 800;
+  color: var(--green);
+}
+
+.store-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.store-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px;
+}
+
+.store-card h3 {
+  margin-top: 0;
+}
+
+.store-total {
+  font-size: 25px;
+  font-weight: 800;
+  margin: 12px 0;
+}
+
+.store-card p {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.store-card ul {
+  padding-left: 18px;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.store-card .missing {
+  color: #b34c3d;
+}
+
+footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 55px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+@media (max-width: 650px) {
+  .tag {
+    display: none;
+  }
+
+  .container {
+    padding: 45px 16px;
+  }
+
+  .compare-card {
+    padding: 20px;
+  }
+
+  .form-bottom {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .pincode-field {
+    width: 100%;
+  }
+
+  .store-grid {
+    grid-template-columns: 1fr;
+  }
+}

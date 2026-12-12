@@ -1,46 +1,115 @@
-# Quick-commerce price comparator
+# Cartwise
 
-Give it a shopping list and a pincode; it tells you which app (Blinkit, Zepto, BigBasket)
-gives the cheapest total once delivery/handling/small-cart fees are counted, and whether
-splitting the order across apps would be cheaper still.
+**Compare your grocery basket across quick-commerce platforms.**
 
-## Run it (mock data, works offline)
+Cartwise is an experimental Chrome extension and Python-based project exploring cross-platform grocery price comparison between Blinkit and Zepto.
+
+The goal is to help shoppers compare equivalent products, identify unavailable items, and understand which platform offers the better basket price without manually rebuilding their shopping basket.
+
+## Current Features
+
+### Chrome Extension
+- Detects whether the active browser tab is Blinkit or Zepto.
+- Reads product information from a Blinkit shopping cart.
+- Extracts product names, pack sizes, prices, and quantities.
+- Matches products using normalized names and pack sizes.
+- Compares two baskets and calculates potential savings.
+
+### Python Comparator
+- Parses shopping lists.
+- Normalizes product names and pack sizes.
+- Matches equivalent products.
+- Compares basket prices using mock adapters.
+- Includes a command-line interface and automated tests.
+
+## Technology Stack
+
+- JavaScript
+- Chrome Extensions Manifest V3
+- Python
+- FastAPI
+- HTML and CSS
+- pytest
+
+## Project Structure
+
+```text
+qc-compare/
+├── app/
+│   ├── adapters/
+│   ├── normalizer.py
+│   ├── matcher.py
+│   └── compare.py
+├── data/
+├── extension/
+│   ├── manifest.json
+│   ├── popup.html
+│   ├── popup.js
+│   ├── matcher.js
+│   ├── comparison.js
+│   └── style.css
+├── frontend/
+├── tests/
+├── api.py
+├── cli.py
+├── requirements.txt
+└── README.md
+```
+
+## Installation
+
+### Python application
 
 ```bash
 pip install -r requirements.txt
-python cli.py --items "2 x Amul Taaza Milk 500ml, Tata Salt 1kg, Eggs 6 pcs, Onion 1kg" --pincode 632001
+```
+
+Run the command-line comparator:
+
+```bash
+python cli.py --items "2 x Amul Taaza Milk 500ml, Tata Salt 1kg" --pincode 632001
+```
+
+Run tests:
+
+```bash
 pytest
 ```
 
-Prices and fees in `app/adapters/mock.py` are **fake placeholders**.
+### Chrome Extension
 
-## How it works
+1. Open Chrome and visit `chrome://extensions`.
+2. Enable Developer mode.
+3. Select Load unpacked.
+4. Select the project's `extension` folder.
+5. Pin Cartwise to the Chrome toolbar.
 
-```
-list text -> normalizer -> adapters (one per app) -> matcher -> cart + fees -> ranker (+ split-order)
-```
+## Current Limitations
 
-| File | Job |
-|---|---|
-| `app/normalizer.py` | Parses "2 x Amul Taaza Milk 500ml" into count, name, size (kg -> g, l -> ml) |
-| `app/matcher.py` | Fuzzy-matches names, requires same pack size, ignores out-of-stock, picks cheapest near-equal match |
-| `app/compare.py` | Runs every app, prices carts with fees, ranks (complete carts first), finds the best split order |
-| `app/adapters/base.py` | The interface every app adapter implements: `search()` and `fees()` |
-| `app/adapters/live.py` | **Stubs for Blinkit, Zepto, BigBasket. This is where your work is.** |
-| `cli.py` | Command-line front end |
+- Blinkit cart reading is implemented and tested.
+- Zepto cart reading is not yet implemented.
+- Basket matching and comparison have been tested using sample data.
+- Live cross-platform price retrieval is not yet implemented.
+- Python mock adapters use placeholder prices.
+- Platform data access and integration permissions are still being investigated.
 
-A failing adapter is reported and skipped; it doesn't break the comparison.
+**Sample prices must not be interpreted as live prices.**
 
-## Next steps
+## Roadmap
 
-1. **Implement one live adapter** (`app/adapters/live.py`). The module docstring has the
-   DevTools workflow. Save a sample response in `tests/fixtures/` and test the parser against it.
-2. Pass real location (pincode, lat/lng) since prices and stock are per dark store.
-3. Read real fees from each app's cart instead of hardcoding.
-4. Add a cache (SQLite/Redis, 10-15 min TTL) so repeated lookups don't hit the apps.
-5. Put a UI on it (Streamlit for speed, or FastAPI + React).
+1. Improve product matching and pack-size normalization.
+2. Build the comparison interface into the Chrome extension.
+3. Investigate authorised access to Blinkit and Zepto product catalogues.
+4. Implement live price and availability retrieval where permitted.
+5. Support basket comparison in both directions.
+6. Add price freshness indicators and delivery/handling fee comparisons.
 
-## Caution
+## Privacy and Safety
 
-These apps have no public price APIs. Check each site's terms of use and robots.txt, keep
-request rates low, and get the legal side sorted before making this public or commercial.
+Cartwise is not designed to place orders or make payments automatically.
+
+Any future platform integrations will need to respect the platforms' terms, authentication requirements, and data-access permissions.
+
+## Project Status
+
+Early development. Contributions, feedback, and suggestions are welcome.

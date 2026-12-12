@@ -1,0 +1,15 @@
+
+{
+  "manifest_version": 3,
+  "name": "Cartwise",
+  "version": "1.0.0",
+  "description": "Compare your Blinkit basket with Zepto prices.",
+  "permissions": [
+    "activeTab",
+    "scripting"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Cartwise"
+  }
+}
