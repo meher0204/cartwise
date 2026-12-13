@@ -8,13 +8,14 @@ from rapidfuzz import fuzz
 from .models import ItemRequest, Match, Product
 from .normalizer import clean_name, strip_size
 
-MIN_SCORE = 70      # below this a candidate is considered a different product
-TIE_WINDOW = 5      # candidates within this many points of the best score count as "equally good"
+MIN_SCORE = 70
+TIE_WINDOW = 5
 
 
 def _same_size(a, b, tolerance: float = 0.02) -> bool:
+    # If the shopper specified a size, an unknown candidate size is not a safe match.
     if a is None or b is None:
-        return True  # can't verify, don't reject
+        return a is None and b is None
     if a.unit != b.unit:
         return False
     return abs(a.value - b.value) <= tolerance * max(a.value, b.value)
@@ -26,19 +27,19 @@ def score(request: ItemRequest, product: Product) -> float:
 
 
 def pick_best(request: ItemRequest, candidates: list[Product]) -> Optional[Match]:
-    """Return the best in-stock candidate that matches name and (if given) size.
-    Among near-equal name matches, the cheapest wins. Returns None if nothing fits."""
+    """Return the best in-stock candidate with a verifiable requested pack size."""
     scored: list[Match] = []
-    for p in candidates:
-        if not p.in_stock:
+    for product in candidates:
+        if not product.in_stock:
             continue
-        if request.size is not None and not _same_size(request.size, p.size):
-            continue
-        s = score(request, p)
-        if s >= MIN_SCORE:
-            scored.append(Match(request=request, product=p, score=s))
+        if request.size is not None:
+            if product.size is None or not _same_size(request.size, product.size):
+                continue
+        candidate_score = score(request, product)
+        if candidate_score >= MIN_SCORE:
+            scored.append(Match(request=request, product=product, score=candidate_score))
     if not scored:
         return None
-    best = max(m.score for m in scored)
-    close = [m for m in scored if m.score >= best - TIE_WINDOW]
-    return min(close, key=lambda m: m.product.price)
+    best = max(match.score for match in scored)
+    close = [match for match in scored if match.score >= best - TIE_WINDOW]
+    return min(close, key=lambda match: match.product.price)
