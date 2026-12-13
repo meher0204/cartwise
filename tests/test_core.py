@@ -71,3 +71,16 @@ def test_broken_adapter_does_not_break_comparison():
     items = parse_list("Tata Salt 1kg")
     res = compare(items, mock_adapters() + [Broken()], Location("632001"))
     assert "Broken" in res.errors and len(res.carts) == 3
+
+
+
+def test_matcher_rejects_candidate_with_unknown_size_when_size_was_requested():
+    request = parse_item("Amul Taaza Milk 500ml")
+    candidate = Product("X", "Amul Taaza Milk", 25, size=None)
+    assert pick_best(request, [candidate]) is None
+
+
+def test_matcher_allows_unknown_size_when_request_did_not_specify_size():
+    request = parse_item("Amul Taaza Milk")
+    candidate = Product("X", "Amul Taaza Milk", 25, size=None)
+    assert pick_best(request, [candidate]) is not None
